@@ -1,0 +1,160 @@
+/*
+ * Stylesheet for the DEMO PREVIEW only.
+ * On math.uci.edu none of this is needed: the live Twenty Twenty-Five theme and WordPress core already style these blocks.
+ * This file reproduces just enough of them (tokens copied from the live theme's global styles) for the preview to look like the real page.
+ */
+
+@font-face {
+	font-family: "Montserrat";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+}
+
+/* ---- Tokens, copied from the live theme (theme.json palette, spacing, sizes) under WordPress's own variable names ---- */
+:root {
+	--wp--preset--color--base: #ffffff;
+	--wp--preset--color--contrast: #255799; /* UCI blue */
+	--wp--preset--color--accent-1: #fecc07; /* UCI gold */
+	--wp--preset--color--accent-2: #525252; /* body text */
+	--wp--preset--color--accent-3: #002244; /* navy */
+	--wp--preset--color--accent-4: #eeeeee;
+
+	--wp--preset--spacing--20: 10px;
+	--wp--preset--spacing--30: 20px;
+	--wp--preset--spacing--40: 30px;
+	--wp--preset--spacing--50: clamp(30px, 5vw, 50px);
+	--wp--preset--spacing--60: clamp(30px, 7vw, 70px);
+	--wp--preset--spacing--70: clamp(50px, 7vw, 90px);
+
+	--wp--style--global--content-size: 800px;
+	--wp--style--global--wide-size: 85%;
+	--wp--style--block-gap: 1.2rem;
+	--root-padding: clamp(20px, 5vw, 50px);
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-2);
+	font-family: "Montserrat", system-ui, sans-serif;
+	font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.156), 16px);
+	line-height: 1.65;
+	letter-spacing: -0.1px;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, figure, hr { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(1.502rem, 1.502rem + ((1vw - 0.2rem) * 1.248), 2.5rem); }
+h2 { font-size: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.313), 2rem); }
+h3 { font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.313), 1.375rem); }
+
+a { color: var(--wp--preset--color--contrast); text-underline-offset: 0.18em; }
+a:hover { text-decoration: none; }
+:focus-visible { outline: 3px solid var(--wp--preset--color--accent-1); outline-offset: 2px; }
+
+/* ---- Core block behaviour that WordPress adds at render time ---- */
+
+/* Flow rhythm: space between consecutive blocks inside a container. */
+.wp-block-group > * + *,
+.wp-block-column > * + * { margin-block-start: var(--wp--style--block-gap); }
+
+/* Constrained layout, as WordPress generates it from a group's layout attributes (contentSize, wideSize, justifyContent). */
+.is-layout-constrained { --content-size: var(--wp--style--global--content-size); --wide-size: var(--wp--style--global--wide-size); }
+.wp-block-group.alignfull { padding-inline: var(--root-padding); }
+.is-layout-constrained > :not(.alignwide):not(.alignfull) { max-width: var(--content-size); margin-inline: auto; }
+.is-layout-constrained > .alignwide { max-width: var(--wide-size); margin-inline: auto; }
+.is-layout-constrained.is-content-justification-left > :not(.alignwide):not(.alignfull) { margin-left: 0; }
+
+/* Columns: a row from 782px up, stacked below that. */
+.wp-block-columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+.wp-block-column { flex: 1 1 100%; min-width: 0; overflow-wrap: break-word; }
+.are-vertically-aligned-center { align-items: center; }
+.are-vertically-aligned-top { align-items: flex-start; }
+@media (min-width: 782px) {
+	.wp-block-columns { flex-wrap: nowrap; }
+	.wp-block-column { flex-basis: 0; flex-grow: 1; }
+	.wp-block-column[style*="flex-basis"] { flex-grow: 0; }
+}
+
+/* Images. */
+.wp-block-image img { display: block; max-width: 100%; height: auto; }
+.wp-block-image.aligncenter { margin-inline: auto; width: fit-content; }
+
+/* Cards and separators draw their borders from inline width and colour. */
+.has-border-color { border-style: solid; }
+[style*="border-left-color"] { border-left-style: solid; }
+hr.wp-block-separator { border: 0; height: 2px; }
+
+/* Buttons, as styled by the live theme. */
+.wp-block-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wp-block-button__link {
+	display: inline-block;
+	padding: 1rem 2.25rem;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.156), 1.125rem);
+	text-decoration: none;
+	text-transform: capitalize;
+}
+.wp-block-button__link:hover { background: color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent); }
+
+/* ---- Palette and size utility classes (the names WordPress generates from theme.json) ---- */
+.has-base-color { color: var(--wp--preset--color--base); }
+.has-contrast-color { color: var(--wp--preset--color--contrast); }
+.has-accent-1-color { color: var(--wp--preset--color--accent-1); }
+.has-accent-3-color { color: var(--wp--preset--color--accent-3); }
+.has-accent-4-color { color: var(--wp--preset--color--accent-4); }
+.has-base-background-color { background-color: var(--wp--preset--color--base); }
+.has-accent-3-background-color { background-color: var(--wp--preset--color--accent-3); }
+.has-accent-4-background-color { background-color: var(--wp--preset--color--accent-4); }
+.has-accent-1-border-color { border-color: var(--wp--preset--color--accent-1); }
+
+.has-small-font-size { font-size: 0.875rem; }
+.has-large-font-size { font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.313), 1.375rem); }
+.has-xx-large-font-size { font-size: clamp(2.15rem, 2.15rem + ((1vw - 0.2rem) * 1.063), 3rem); }
+
+/* Links inside the navy hero must stay readable. */
+.has-accent-3-background-color a { color: var(--wp--preset--color--accent-1); }
+
+/* ---- Demo frame: stand-ins for the site header and footer, plus a banner saying so ---- */
+.demo-ribbon {
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--accent-3);
+	padding: 0.4rem var(--root-padding);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-align: center;
+}
+.demo-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 2rem;
+	padding: 1rem var(--root-padding);
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+.demo-header .brand { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.demo-header .brand small { display: block; font-weight: 500; font-size: 0.75rem; opacity: 0.85; letter-spacing: 0.04em; text-transform: uppercase; }
+.demo-header nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; font-weight: 500; }
+.demo-header nav a { color: var(--wp--preset--color--base); text-decoration: none; }
+.demo-header nav a:hover, .demo-header nav [aria-current] { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent-1); text-underline-offset: 0.35em; }
+.demo-footer {
+	padding: 2rem var(--root-padding);
+	background: var(--wp--preset--color--accent-3);
+	color: color-mix(in srgb, var(--wp--preset--color--base) 80%, transparent);
+	font-size: 0.8125rem;
+}
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 10; padding: 0.5rem 1rem; background: var(--wp--preset--color--base); color: var(--wp--preset--color--accent-3); }
